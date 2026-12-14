@@ -1,4 +1,4 @@
-/* ============ SLOPEQUEST — theme ============ */
+/* ============ SLOPEQUEST — Design ============ */
 :root{
   --bg:#0a0f1d; --panel:#121a2e; --panel2:#0e1526;
   --ink:#e8eefc; --dim:#8fa3c8;
@@ -18,7 +18,7 @@ sup{font-size:.72em;}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;}
 .screen.active{display:flex;}
 
-/* ============ buttons ============ */
+/* ============ Buttons ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:48px;padding:12px 22px;border-radius:14px;font-weight:700;font-size:1rem;
   transition:transform .12s ease,box-shadow .2s,background .2s;}
@@ -32,7 +32,7 @@ sup{font-size:.72em;}
 .btn-big{min-height:58px;padding:16px 44px;font-size:1.15rem;border-radius:16px;}
 .btn-danger{background:rgba(255,93,115,.12);border:1px solid rgba(255,93,115,.4);color:#ff9daa;}
 
-/* ============ title ============ */
+/* ============ Titel ============ */
 #screen-title{align-items:center;justify-content:center;}
 #title-canvas{position:absolute;inset:0;width:100%;height:100%;}
 .title-content{position:relative;z-index:2;text-align:center;padding:24px;
@@ -48,7 +48,7 @@ sup{font-size:.72em;}
 .title-buttons .btn-big{width:100%;}
 .title-stats{color:var(--dim);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
 
-/* ============ map ============ */
+/* ============ Karte ============ */
 #screen-map{background:
   radial-gradient(1000px 500px at 80% -10%,rgba(77,227,255,.08),transparent),
   radial-gradient(800px 400px at -10% 110%,rgba(255,209,102,.06),transparent),
@@ -70,9 +70,6 @@ sup{font-size:.72em;}
 .chapter-head p{font-size:.82rem;color:var(--dim);}
 
 .level-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px;}
-/*
-.level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
-*/
 .level-node{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;
   border-radius:14px;background:var(--panel);border:1px solid var(--line);min-height:100px;
   justify-content:center;transition:transform .12s,border-color .2s;}
@@ -87,9 +84,11 @@ sup{font-size:.72em;}
 .weak-box h3{font-size:.85rem;color:#ff9daa;margin-bottom:6px;}
 .weak-list{display:flex;flex-wrap:wrap;gap:8px;}
 .weak-tag{font-size:.78rem;background:rgba(255,93,115,.12);border:1px solid rgba(255,93,115,.3);
-  color:#ffb3bd;padding:4px 10px;border-radius:99px;}
+  color:#ffb3bd;padding:4px 10px;border-radius:99px;cursor:pointer;
+  transition:background .15s,transform .12s;}
+.weak-tag:hover{background:rgba(255,93,115,.22);transform:translateY(-1px);}
 
-/* ============ game header ============ */
+/* ============ Spiel-Kopfzeile ============ */
 #screen-game{background:var(--bg);}
 .game-header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);}
 .game-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;}
@@ -106,22 +105,15 @@ sup{font-size:.72em;}
 @keyframes hitflash{30%{box-shadow:0 0 0 4px rgba(255,93,115,.5);}}
 #hud-focus-num{font-size:.75rem;color:var(--dim);font-weight:700;min-width:36px;}
 
-/* ============ canvas ============ */
+/* ============ Canvas ============ */
 .canvas-wrap{flex:1;min-height:0;position:relative;touch-action:none;}
 #game-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
   touch-action:none;cursor:crosshair;}
-  
-  .eq-banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;
+.eq-banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;
   background:rgba(10,15,29,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border:1px solid var(--line);
   border-radius:14px;padding:8px 16px;display:flex;gap:4px 12px;align-items:baseline;
   white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;max-width:94%;}
-  /*
-.eq-banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;
-  background:rgba(10,15,29,.78);backdrop-filter:blur(8px);border:1px solid var(--line);
-  border-radius:999px;padding:8px 18px;display:flex;gap:12px;align-items:baseline;
-  white-space:nowrap;max-width:94%;overflow:hidden;}
-  */
 .eq-banner b{font-family:Georgia,'Times New Roman',serif;font-style:italic;
   font-size:clamp(1rem,3.5vw,1.25rem);}
 .eq-banner .ic{font-size:.8rem;color:var(--dim);font-family:Georgia,serif;font-style:italic;}
@@ -130,7 +122,7 @@ sup{font-size:.72em;}
   font-size:.85rem;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
-/* ============ phase panel ============ */
+/* ============ Phasen-Panel ============ */
 .phase-panel{flex-shrink:0;max-height:46%;overflow-y:auto;
   padding:14px 16px calc(14px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,var(--panel2),#0b1122);border-top:1px solid var(--line);
@@ -164,7 +156,31 @@ sup{font-size:.72em;}
 .pill{font-size:.7rem;background:rgba(255,93,115,.15);color:var(--red);
   padding:2px 7px;border-radius:99px;font-weight:800;}
 
-/* ============ reveal ============ */
+/* ============ Freie Antwort ============ */
+.free-row{display:flex;gap:8px;flex-wrap:wrap;}
+.free-input{flex:1;min-width:160px;min-height:44px;padding:8px 14px;border-radius:12px;
+  background:rgba(120,160,255,.07);border:1px solid var(--line);color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;font-size:1rem;}
+.free-input:focus{outline:none;border-color:rgba(77,227,255,.55);
+  box-shadow:0 0 0 3px rgba(77,227,255,.15);}
+.free-input:disabled{opacity:.55;}
+
+/* ============ Zwischenschritte & Warum-falsch ============ */
+.step-detail{margin-top:8px;background:rgba(120,160,255,.05);
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;}
+.step-detail summary{cursor:pointer;font-weight:700;color:var(--cyan);
+  font-size:.78rem;letter-spacing:.05em;}
+.step-detail div{margin-top:6px;font-size:.85rem;color:var(--dim);line-height:1.55;}
+.why-wrong-title{margin-top:8px;font-size:.72rem;font-weight:800;letter-spacing:.08em;
+  color:var(--dim);text-transform:uppercase;}
+.why-wrong{margin-top:4px;font-size:.8rem;color:var(--dim);line-height:1.5;
+  padding-left:8px;border-left:2px solid rgba(255,93,115,.25);}
+
+/* ============ Glossar-Begriffe ============ */
+.gterm{border-bottom:1px dotted rgba(77,227,255,.7);cursor:help;color:#a8ecff;}
+.gterm:hover{background:rgba(77,227,255,.12);border-radius:3px;}
+
+/* ============ Auflösung ============ */
 .result-stars{display:flex;justify-content:center;gap:10px;padding:2px 0;}
 .rstar{font-size:2.2rem;color:rgba(120,160,255,.15);line-height:1;}
 .rstar.lit{color:var(--gold);text-shadow:0 0 18px rgba(255,209,102,.55);
@@ -189,9 +205,10 @@ sup{font-size:.72em;}
 .recap .rc-step{margin-top:8px;padding-left:10px;border-left:2px solid rgba(120,160,255,.25);}
 .recap .rc-q{color:var(--dim);font-size:.8rem;margin-bottom:2px;}
 .recap .rc-a{font-family:Georgia,serif;color:#c8ffe6;}
+.recap .rc-why{font-size:.78rem;color:var(--dim);margin:2px 0 4px;line-height:1.4;}
 .practice-note{font-size:.8rem;color:var(--gold);text-align:center;}
 
-/* ============ formula cards ============ */
+/* ============ Formelkarten ============ */
 .formulas-body{display:flex;flex-direction:column;gap:10px;}
 .formula-card{background:rgba(120,160,255,.05);border:1px solid var(--line);
   border-radius:12px;padding:12px 14px;}
@@ -200,8 +217,9 @@ sup{font-size:.72em;}
 .formula-card .math{color:var(--ink);}
 .formula-card.locked{opacity:.45;filter:grayscale(.5);}
 .formula-card.locked h3:after{content:' 🔒';}
+.err-practice{margin-top:8px;}
 
-/* ============ field quiz ============ */
+/* ============ Feld-Quiz ============ */
 .quiz-q{font-size:1rem;}
 .quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .quiz-opt{border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;
@@ -212,13 +230,27 @@ sup{font-size:.72em;}
 .quiz-opt.wrong{border-color:rgba(255,93,115,.6);opacity:.6;}
 .quiz-done{text-align:center;padding:14px 0;font-size:1.05rem;}
 
-/* ============ modals ============ */
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
-  background:rgba(4,8,18,.7);backdrop-filter:blur(4px);padding:20px;}
- /* 
+/* ============ Primer ============ */
+.primer-body{display:flex;flex-direction:column;gap:12px;}
+.primer-slide h3{color:var(--cyan);font-size:1.05rem;margin-bottom:6px;}
+.primer-slide p{font-size:.92rem;color:var(--dim);line-height:1.6;}
+.primer-canvas-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;}
+#primer-canvas{border:1px solid var(--line);border-radius:12px;touch-action:none;
+  cursor:crosshair;max-width:100%;height:auto;}
+.primer-hint{font-size:.8rem;color:var(--dim);text-align:center;}
+.primer-hint.good{color:#9df0c6;font-weight:700;}
+
+/* ============ Glossar ============ */
+.glossary-body{display:flex;flex-direction:column;gap:8px;}
+.glossary-item{background:rgba(120,160,255,.05);border:1px solid var(--line);
+  border-radius:10px;padding:8px 12px;transition:border-color .3s,background .3s;}
+.glossary-item b{color:var(--cyan);font-size:.9rem;}
+.glossary-item p{font-size:.82rem;color:var(--dim);line-height:1.5;margin-top:2px;}
+.glossary-item.highlight{border-color:rgba(77,227,255,.6);background:rgba(77,227,255,.08);}
+
+/* ============ Modale ============ */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
   background:rgba(4,8,18,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:20px;}
-  */
 .modal.open{display:flex;}
 .modal-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;
   max-width:520px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;
@@ -241,7 +273,16 @@ sup{font-size:.72em;}
 .switch input:checked + .slider{background:rgba(77,227,255,.5);}
 .switch input:checked + .slider:before{transform:translateX(24px);background:#fff;}
 
-/* ============ responsive ============ */
+/* ============ Sprach-Umschalter (i18n) ============ */
+.lang-toggle-group{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;}
+.lang-toggle{min-height:40px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:.85rem;
+  background:rgba(120,160,255,.08);border:1px solid var(--line);color:var(--dim);
+  transition:background .15s,border-color .15s,color .15s,transform .12s;}
+.lang-toggle:hover{background:rgba(120,160,255,.16);transform:translateY(-1px);}
+.lang-toggle.active{background:rgba(77,227,255,.18);border-color:rgba(77,227,255,.6);
+  color:var(--cyan);box-shadow:0 0 12px rgba(77,227,255,.2);}
+
+/* ============ Responsiv ============ */
 @media (max-width:520px){
   .score-grid{grid-template-columns:repeat(2,1fr);}
   .level-grid{gap:8px;}
@@ -249,6 +290,7 @@ sup{font-size:.72em;}
   .eq-banner{padding:6px 12px;gap:8px;}
   .map-note{display:none;}
   .quiz-grid{gap:8px;}
+  .free-row .btn{min-width:100px;}
 }
 @media (max-height:560px) and (orientation:landscape){
   .phase-panel{max-height:52%;}
@@ -264,4 +306,6 @@ sup{font-size:.72em;}
 @media (max-width:380px){
   .map-header{flex-wrap:wrap;row-gap:8px;}
   .map-header h1{flex-basis:100%;order:3;font-size:1rem;}
+  .setting-row{flex-wrap:wrap;}
+  .lang-toggle-group{justify-content:flex-start;}
 }

@@ -1,58 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0f1d">
-  <title>SlopeQuest — A Differential Equation Adventure</title>
+  <title>SlopeQuest — Ein Differentialgleichungs-Abenteuer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f1d'/%3E%3Cpath d='M5 24 L12 24 L20 12 L27 12' stroke='%234de3ff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ============ TITLE SCREEN ============ -->
+  <!-- ============ TITELBILDSCHIRM ============ -->
   <section class="screen active" id="screen-title">
     <canvas id="title-canvas"></canvas>
     <div class="title-content">
       <div class="logo">SLOPE<span class="logo-accent">QUEST</span></div>
-      <p class="tagline">Master differential equations — one field at a time</p>
+      <p class="tagline" data-i18n="tagline">Meistere Differentialgleichungen — ein Richtungsfeld nach dem anderen</p>
       <div class="title-buttons">
-        <button id="btn-play" class="btn btn-primary btn-big">▶&nbsp; Play</button>
-        <button id="btn-howto" class="btn btn-ghost">How to Play</button>
-        <button id="btn-settings" class="btn btn-ghost">⚙ Settings</button>
+        <button id="btn-play" class="btn btn-primary btn-big">▶&nbsp; Spielen</button>
+        <button id="btn-primer" class="btn btn-ghost">🧭 Erste Schritte</button>
+        <button id="btn-howto" class="btn btn-ghost">Spielanleitung</button>
+        <button id="btn-settings" class="btn btn-ghost">⚙ Einstellungen</button>
       </div>
       <div class="title-stats" id="title-stats"></div>
     </div>
   </section>
 
-  <!-- ============ MAP SCREEN ============ -->
+  <!-- ============ KARTEN-BILDSCHIRM ============ -->
   <section class="screen" id="screen-map">
     <header class="map-header">
-      <button id="btn-back-title" class="btn btn-ghost btn-small" aria-label="Home">⌂</button>
-      <h1>Choose your field</h1>
-      <button id="btn-mixed" class="btn btn-ghost btn-small">🎲 Mixed Review</button>
+      <button id="btn-back-title" class="btn btn-ghost btn-small" aria-label="Startseite">⌂</button>
+      <h1 data-i18n="mapTitle">Wähle dein Feld</h1>
+      <button id="btn-mixed" class="btn btn-ghost btn-small">🎲 Gemischte Wiederholung</button>
       <div class="xp-badge">⭐ <span id="xp-total">0</span> XP</div>
     </header>
     <div class="map-toolbar">
-      <span class="map-note">All 27 fields are open — jump in anywhere, drill your weak spots, or try the Field Quiz.</span>
-      <button id="btn-quiz" class="btn btn-ghost btn-small">🔎 Field Quiz</button>
-      <button id="btn-formulas" class="btn btn-ghost btn-small">📖 Formula Cards</button>
+      <span class="map-note" id="map-note">Alle Felder sind offen — spring überall ein, übe deine schwachen Stellen oder probiere das Feld-Quiz.</span>
+      <button id="btn-quiz" class="btn btn-ghost btn-small">🔎 Feld-Quiz</button>
+      <button id="btn-formulas" class="btn btn-ghost btn-small">📖 Formelkarten</button>
     </div>
     <div class="chapters" id="chapters"></div>
     <div class="weak-spots" id="weak-spots"></div>
   </section>
 
-  <!-- ============ GAME SCREEN ============ -->
+  <!-- ============ SPIEL-BILDSCHIRM ============ -->
   <section class="screen" id="screen-game">
     <header class="game-header">
-      <button id="btn-quit" class="btn btn-ghost btn-small" aria-label="Quit">✕</button>
+      <button id="btn-quit" class="btn btn-ghost btn-small" aria-label="Beenden">✕</button>
       <div class="game-info">
         <div id="hud-level" class="hud-level"></div>
         <div class="focus-wrap" id="focus-wrap">
-          <span class="focus-label">FOCUS</span>
+          <span class="focus-label">FOKUS</span>
           <div class="focus-track"><div id="focus-bar"></div></div>
           <span id="hud-focus-num">100%</span>
         </div>
       </div>
+      <button id="btn-glossary" class="btn btn-ghost btn-small" aria-label="Glossar">📖</button>
     </header>
     <div class="canvas-wrap" id="canvas-wrap">
       <canvas id="game-canvas"></canvas>
@@ -62,62 +65,98 @@
     <div id="phase-panel" class="phase-panel"></div>
   </section>
 
-  <!-- ============ MODALS ============ -->
+  <!-- ============ MODALE ============ -->
   <div class="modal" id="modal-howto">
     <div class="modal-card">
-      <h2>How to Play</h2>
-      <p>Each level is a <b>slope field</b> — a map of the differential equation. Every tiny line shows
-         the direction a solution flows at that point. Your job: diagnose it, solve it, then trace it.</p>
+      <h2 data-i18n="howtoTitle">Spielanleitung</h2>
+      <p data-i18n="howtoIntro">Jedes Level ist ein <b>Richtungsfeld</b> — eine Karte der Differentialgleichung. Jeder kleine Strich zeigt
+         die Richtung, in die eine Lösung an diesem Punkt fließt. Deine Aufgabe: Diagnostizieren, vorhersagen, lösen, dann spuren.</p>
       <div class="howto-step"><div class="howto-num">1</div>
-        <div><h3>DIAGNOSE</h3><p>Classify the equation. Careful — some equations belong to multiple families, and every valid answer counts!</p></div></div>
+        <div><h3 data-i18n="howto1t">DIAGNOSE</h3><p data-i18n="howto1p">Klassifiziere die Gleichung. Vorsicht — manche Gleichungen gehören zu mehreren Familien, und jede gültige Antwort zählt!</p></div></div>
       <div class="howto-step"><div class="howto-num">2</div>
-        <div><h3>SOLVE</h3><p>Choose the correct next move at every step. Wrong moves drain your Focus — read the feedback, it's the fastest way to learn. Stuck? The 💡 Nudge removes one wrong option for a little Focus.</p></div></div>
+        <div><h3 data-i18n="howto2t">VORHERSAGE</h3><p data-i18n="howto2p">Bevor du rechnest: Lies die Pfeile am Startpunkt ab und sage voraus, was die Kurve dort tut. Diese Phase ist kostenlos — sie trainiert das Feld-Lesen.</p></div></div>
       <div class="howto-step"><div class="howto-num">3</div>
-        <div><h3>TRACE</h3><p>Drag from the pulsing dot and follow the arrows until you cross the gold goal line (or reach the gold ring, in the phase plains). You're sketching the real solution curve! Arrow keys work too, and the 📐 Euler overlay shows the classic numerical approximation.</p></div></div>
+        <div><h3 data-i18n="howto3t">LÖSEN</h3><p data-i18n="howto3p">Wähle in jedem Schritt den richtigen nächsten Zug. Falsche Züge kosten Fokus — lies das Feedback, es ist der schnellste Weg zu lernen. Nach einer richtigen Antwort werden auch die falschen Optionen erklärt, und bei sprunghaften Schritten kannst du die <b>Zwischenschritte</b> aufklappen. Festgefahren? Der 💡 Hinweis hilft dreistufig: konzeptuell, strategisch, und als Nudge entfernt er eine falsche Option. Fachbegriffe im Text sind <b>anklickbar</b> — das 📖 Glossar oben erklärt sie sofort.</p></div></div>
       <div class="howto-step"><div class="howto-num">4</div>
-        <div><h3>REVEAL</h3><p>See the true curve versus your trace — plus the whole solution family, and a y-vs-t replay on phase-plane fields. Stars come from Focus kept + trace accuracy. Stuck? Peek — but it costs a star.</p></div></div>
-      <p style="font-size:.82rem">Later chapters hide the equation (read the field!), break uniqueness, and enter the <b>phase plane</b> — two variables dancing together. Phase-plane fields can overlay their <b>nullclines</b>. Mixed Review on the map interleaves everything you've seen (and resurfaces fields you haven't touched in a while), and the 🔎 <b>Field Quiz</b> flips the game around: match equations to their fields.</p>
-      <button class="btn btn-primary" data-close>Got it!</button>
+        <div><h3 data-i18n="howto4t">SPUR</h3><p data-i18n="howto4p">Ziehe vom pulsierenden Punkt aus und folge den Pfeilen, bis du die goldene Ziellinie kreuzt (oder den goldenen Ring erreichst, in den Phasen-Ebenen). Du zeichnest die echte Lösungskurve! Pfeiltasten funktionieren auch (⌫ macht rückgängig), und das 📐 Overlay zeigt die klassische numerische Näherung — Euler oder Heun.</p></div></div>
+      <div class="howto-step"><div class="howto-num">5</div>
+        <div><h3 data-i18n="howto5t">AUFLÖSUNG</h3><p data-i18n="howto5p">Sieh die wahre Kurve gegen deine Spur — plus die ganze Lösungsfamilie, ein y-gegen-t-Replay bei Phasenfeldern und eine Erklärung, was dein Ergebnis bedeutet. Sterne kommen aus behaltenem Fokus + Spur-Genauigkeit. Festgefahren? Schau nach — aber es kostet einen Stern.</p></div></div>
+      <p style="font-size:.82rem" data-i18n="howtoFooter">Noch nie etwas von Differentialgleichungen gehört? Starte mit <b>🧭 Erste Schritte</b> auf dem Titelbildschirm. Spätere Kapitel verstecken die Gleichung (lies das Feld!), brechen die Eindeutigkeit und betreten die <b>Phasenebene</b> — zwei Variablen, die gemeinsam tanzen. Die Gemischte Wiederholung vermischt alles Gesehene, das 🔎 <b>Feld-Quiz</b> dreht das Spiel um, und in den 📖 <b>Formelkarten</b> warten <b>Typische Fehler</b> — gesammelt aus deinen eigenen Fehlern, klickbar für gezieltes Üben.</p>
+      <button class="btn btn-primary" data-close data-i18n="howtoClose">Verstanden!</button>
     </div>
   </div>
 
   <div class="modal" id="modal-settings">
     <div class="modal-card">
-      <h2>Settings</h2>
+      <h2 data-i18n="settingsTitle">Einstellungen</h2>
       <div class="setting-row">
-        <div><b>Sound effects</b><p style="margin:0">Synthesized beeps and chimes</p></div>
+        <div><b data-i18n="sndLabel">Soundeffekte</b><p style="margin:0" data-i18n="sndDesc">Synthetisierte Signale und Klänge</p></div>
         <label class="switch"><input type="checkbox" id="snd-toggle"><span class="slider"></span></label>
       </div>
       <div class="setting-row">
-        <div><b>Practice mode</b><p style="margin:0">No Focus drain, no stars or XP saved — pure drilling</p></div>
+        <div><b data-i18n="practiceLabel">Praxismodus</b><p style="margin:0" data-i18n="practiceDesc">Kein Fokusverlust, keine Sterne oder XP gespeichert — reines Üben</p></div>
         <label class="switch"><input type="checkbox" id="practice-toggle"><span class="slider"></span></label>
       </div>
       <div class="setting-row">
-        <div><b>Reset progress</b><p style="margin:0">Erases all stars, XP and error log</p></div>
-        <button class="btn btn-danger btn-small" id="btn-reset">Reset</button>
+        <div><b data-i18n="freeRespLabel">Freie Antwort (Tippen)</b><p style="margin:0" data-i18n="freeRespDesc">Tippe deine Antwort, bevor die Auswahl erscheint — tiefere Verankerung</p></div>
+        <label class="switch"><input type="checkbox" id="freeresp-toggle"><span class="slider"></span></label>
       </div>
-      <button class="btn btn-primary" data-close>Done</button>
+      <div class="setting-row">
+        <div><b data-i18n="langLabel">Sprache</b><p style="margin:0" data-i18n="langDesc">Wird beim Start automatisch aus der Browser-Präferenz gewählt</p></div>
+        <div class="lang-toggle-group">
+          <button class="lang-toggle" data-lang="de" type="button">Deutsch</button>
+          <button class="lang-toggle" data-lang="en" type="button">English</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><b data-i18n="resetLabel">Fortschritt zurücksetzen</b><p style="margin:0" data-i18n="resetDesc">Löscht alle Sterne, XP und das Fehlerprotokoll</p></div>
+        <button class="btn btn-danger btn-small" id="btn-reset" data-i18n="resetBtn">Zurücksetzen</button>
+      </div>
+      <button class="btn btn-primary" data-close data-i18n="settingsClose">Fertig</button>
     </div>
   </div>
 
   <div class="modal" id="modal-formulas">
     <div class="modal-card">
-      <h2>📖 Formula Cards</h2>
-      <p style="margin:0">Earn a ⭐ in a chapter to unlock its card.</p>
+      <h2 data-i18n="formulasTitle">📖 Formelkarten &amp; Typische Fehler</h2>
+      <p style="margin:0" data-i18n="formulaIntro">Verdiene einen ⭐ in einem Kapitel, um seine Karte freizuschalten.</p>
       <div id="formulas-body" class="formulas-body"></div>
-      <button class="btn btn-primary" data-close>Close</button>
+      <button class="btn btn-primary" data-close data-i18n="close">Schließen</button>
     </div>
   </div>
 
   <div class="modal" id="modal-quiz">
     <div class="modal-card">
-      <h2>🔎 Field Quiz</h2>
-      <p style="margin:0">Match each equation to its slope field. Read the arrows — equilibria, symmetry and flow direction all give it away.</p>
+      <h2 data-i18n="quizTitle">🔎 Feld-Quiz</h2>
+      <p style="margin:0" data-i18n="fieldQuizIntro">Ordne jede Gleichung ihrem Richtungsfeld zu. Lies die Pfeile — Gleichgewichte, Symmetrie und Flussrichtung verraten alles.</p>
       <div id="quiz-body"></div>
-      <button class="btn btn-primary" data-close>Close</button>
+      <button class="btn btn-primary" data-close data-i18n="close">Schließen</button>
     </div>
   </div>
 
+  <div class="modal" id="modal-primer">
+    <div class="modal-card">
+      <h2 data-i18n="primerTitle">🧭 Erste Schritte</h2>
+      <div id="primer-body" class="primer-body"></div>
+      <button class="btn btn-primary" data-close data-i18n="close">Schließen</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-glossary">
+    <div class="modal-card">
+      <h2 data-i18n="glossaryTitle">📖 Glossar</h2>
+      <p style="margin:0" data-i18n="glossaryIntro">Alle Fachbegriffe auf einen Blick — im Spiel sind sie in Feedbacktexten anklickbar.</p>
+      <div id="glossary-body" class="glossary-body"></div>
+      <button class="btn btn-primary" data-close data-i18n="close">Schließen</button>
+    </div>
+  </div>
+
+  <!-- i18n: Reihenfolge wichtig — i18n.js zuerst (deklariert I18N),
+       dann die Content-Bundles (registrieren sich), dann game.js
+       (ruft initI18n() auf, bevor irgendein Text gelesen wird) -->
+  <script src="i18n.js"></script>
+  <script src="content-de.js"></script>
+  <script src="content-en.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
